@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXEM IA — L'IA simple, rentable et actionnable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bleu: #2349FF;
+      --creme: #FAF6EA;
+      --creme-fonce: #EFE9D6;
+      --encre: #0B0D12;
+      --encre-doux: #474C59;
+      --bordure: rgba(11, 13, 18, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--creme);
+      color: var(--encre);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 234, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--encre);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bleu);
+      color: var(--creme);
+      display: grid;
+      place-items: center;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--encre);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--bleu);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--encre);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--bleu);
+      border-color: var(--bleu);
+      color: var(--creme);
+    }
+
+    .btn-primary:hover {
+      background: #1736cc;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--encre);
+    }
+
+    .btn-ghost:hover {
+      background: var(--creme-fonce);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(35, 73, 255, 0.1);
+      color: var(--bleu);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      max-width: 18ch;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      color: var(--bleu);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--encre-doux);
+      max-width: 58ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--encre-doux);
+      max-width: 60ch;
+    }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--encre);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 6px 6px 0 var(--encre);
+    }
+
+    .card-blue {
+      background: var(--bleu);
+      color: var(--creme);
+      border-color: var(--encre);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    select, input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--encre);
+      background: var(--creme);
+      color: var(--encre);
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    .range-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--encre-doux);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .kpi {
+      background: rgba(250, 246, 234, 0.14);
+      border: 1px solid rgba(250, 246, 234, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 1.9rem;
+      line-height: 1.1;
+    }
+
+    .kpi span {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .rec-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .rec-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(250, 246, 234, 0.12);
+      font-size: 0.95rem;
+    }
+
+    /* Method */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      background: var(--creme-fonce);
+      border: 1.5px solid var(--encre);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .step-num {
+      font-family: "Fraunces", serif;
+      font-size: 2rem;
+      color: var(--bleu);
+      margin-bottom: 10px;
+    }
+
+    .step h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--encre-doux);
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 64px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--encre-doux);
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.65);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--creme);
+      border: 2px solid var(--encre);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 8px 8px 0 var(--encre);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: none;
+      border: 1.5px solid var(--encre);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal input, .modal textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--encre);
+      background: #fff;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+
+    .feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #e3f5e8;
+      border: 1px solid #2b7a4b;
+      color: #16472a;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .sim-grid, .steps {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">A</span>
+        <span>AXEM IA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#simulateur">Simulateur</a>
+        <a href="#methode">Méthode</a>
+        <button class="btn btn-primary" id="openModalBtn" type="button">Parler à l'équipe</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Équipes formées • Outils sur-mesure • ROI concret</span>
+        <h1>L'IA simple, <em>rentable</em> et actionnable pour votre entreprise.</h1>
+        <p>
+          AXEM IA forme vos équipes et construit leurs agents et automatisations avec elles.
+          Pas de jargon : uniquement des gains de temps mesurables dès les premières semaines.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulateur">Tester le diagnostic en 60 s</a>
+          <button class="btn btn-ghost" id="openModalHeroBtn" type="button">Planifier un échange</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulateur">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simulateur d'impact IA</h2>
+          <p>Estimez le potentiel d'automatisation de votre organisation selon votre secteur, votre effectif et votre priorité.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card">
+            <div class="field">
+              <label for="secteur">Secteur d'activité</label>
+              <select id="secteur">
+                <option value="services">Services B2B & Conseil</option>
+                <option value="commerce">Commerce & Retail</option>
+                <option value="industrie">Industrie & Logistique</option>
+                <option value="sante">Santé & Immobilier</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="equipe">Taille de l'équipe concernée</label>
+              <input id="equipe" type="range" min="3" max="120" value="18" />
+              <div class="range-row">
+                <span>3 personnes</span>
+                <strong id="equipeVal">18 personnes</strong>
+                <span>120</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="priorite">Priorité n°1</label>
+              <select id="priorite">
+                <option value="admin">Saisie, devis & administration</option>
+                <option value="support">Relation client & qualification</option>
+                <option value="data">Reporting, recherche & synthèse</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card card-blue">
+            <span style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;">Estimation AXEM IA</span>
+            <h3 style="font-size:1.6rem;margin-top:6px;">Votre plan d'attaque</h3>
+
+            <div class="kpi-grid">
+              <div class="kpi">
+                <strong id="heuresMois">144 h</strong>
+                <span>libérées / mois</span>
+              </div>
+              <div class="kpi">
+                <strong id="delaiDeploy">3 semaines</strong>
+                <span>pour un 1er agent en prod</span>
+              </div>
+            </div>
+
+            <ul class="rec-list" id="recommandations"></ul>
+
+            <button class="btn" style="background:var(--creme);color:var(--encre);border-color:var(--creme);width:100%;" id="openModalSimBtn" type="button">
+              Recevoir ce diagnostic avec Alexis &amp; Clément
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methode">
+      <div class="container">
+        <div class="section-header">
+          <h2>Comment AXEM IA déploie</h2>
+          <p>Une approche pragmatique pilotée par la technique (Alexis Zeitoun) et la stratégie (Clément Predo).</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Cadrage &amp; cas rentables</h3>
+            <p>Identification des tâches répétitives à fort ROI, sans projet fantôme ni sur-ingénierie.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Co-construction d'agents</h3>
+            <p>Développement d'outils connectés à vos flux existants, testés avec les équipes terrain.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Adoption &amp; autonomie</h3>
+            <p>Ateliers pratiques, garde-fous et suivi des métriques pour ancrer l'usage au quotidien.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;width:100%;">
+      <span><strong>AXEM IA</strong> — Paris &amp; télétravail</span>
+      <span>contact@axem-ia.fr</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Échanger avec AXEM IA</h3>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div class="feedback" id="modalFeedback">
+        Votre demande est prête à être envoyée à <strong>contact@axem-ia.fr</strong> avec votre estimation.
+      </div>
+      <form id="contactForm">
+        <input type="text" id="nom" placeholder="Votre nom et entreprise" required />
+        <input type="email" id="email" placeholder="Votre email professionnel" required />
+        <textarea id="message" rows="3" placeholder="Votre besoin ou question..."></textarea>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const secteurEl = document.getElementById("secteur");
+    const equipeEl = document.getElementById("equipe");
+    const prioriteEl = document.getElementById("priorite");
+    const equipeVal = document.getElementById("equipeVal");
+    const heuresMois = document.getElementById("heuresMois");
+    const delaiDeploy = document.getElementById("delaiDeploy");
+    const recList = document.getElementById("recommandations");
+
+    const recoMap = {
+      admin: [
+        "Agent de pré-qualification de devis et extraction de factures.",
+        "Synchronisation automatique CRM / comptabilité avec validation humaine."
+      ],
+      support: [
+        "Copilote de réponse appuyé sur votre base documentaire interne.",
+        "Routage intelligent des demandes urgentes vers les bons pôles."
+      ],
+      data: [
+        "Synthèse hebdomadaire automatisée des KPI et comptes-rendus.",
+        "Recherche unifiée sur vos dossiers clients sans copier-coller."
+      ]
+    };
+
+    function updateSim() {
+      const n = Number(equipeEl.value);
+      const mult = secteurEl.value === "services" ? 1.15 : secteurEl.value === "commerce" ? 1.0 : 1.08;
+      const hours = Math.round(n * 7 * mult);
+
+      equipeVal.textContent = `${n} personnes`;
+      heuresMois.textContent = `${hours} h`;
+      delaiDeploy.textContent = n > 60 ? "4 semaines" : "3 semaines";
+
+      const items = recoMap[prioriteEl.value] || recoMap.admin;
+      recList.innerHTML = items.map((t) => `<li>• ${t}</li>`).join("");
+    }
+
+    [secteurEl, equipeEl, prioriteEl].forEach((el) => el.addEventListener("input", updateSim));
+    updateSim();
+
+    const backdrop = document.getElementById("modalBackdrop");
+    const openBtns = [
+      document.getElementById("openModalBtn"),
+      document.getElementById("openModalHeroBtn"),
+      document.getElementById("openModalSimBtn")
+    ];
+    const closeBtn = document.getElementById("closeModalBtn");
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("modalFeedback");
+
+    function openModal() {
+      feedback.style.display = "none";
+      document.getElementById("message").value =
+        `Estimation : ${heuresMois.textContent} libérées/mois (${equipeVal.textContent}, ${secteurEl.options[secteurEl.selectedIndex].text}).`;
+      backdrop.classList.add("open");
+    }
+
+    openBtns.forEach((btn) => btn && btn.addEventListener("click", openModal));
+    closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      feedback.style.display = "block";
+    });
+  </script>
+</body>
+</html>
